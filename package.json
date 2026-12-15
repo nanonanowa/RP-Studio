@@ -1,0 +1,10 @@
+{
+  "name": "rp-studio",
+  "version": "1.0.0",
+  "description": "SillyTavern RP Studio: Git-backed character card & worldbook workspaces, AI card-editing agent loop, 6-dim live director archive compaction, archived floor recall, and token/cache telemetry.",
+  "type": "module",
+  "scripts": {
+    "test": "node server-plugin/test/verify.mjs",
+    "install:st": "node scripts/install-to-st.mjs"
+  }
+}

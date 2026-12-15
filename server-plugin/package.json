@@ -1,0 +1,7 @@
+{
+  "name": "rp-studio-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "SillyTavern server plugin providing Git-backed card/worldbook/script workspaces, chat trajectory inspection, and configurable read-only reference library access."
+}

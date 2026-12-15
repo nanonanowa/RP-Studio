@@ -1,0 +1,412 @@
+/* RP Studio — 极简、非侵入前端样式 */
+
+.rps-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #1c1e26) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 55%, transparent);
+    color: var(--SmartThemeBodyColor, #cfd6e6);
+    opacity: 0.88;
+}
+
+.rps-badge:hover { opacity: 1; }
+.rps-pill { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.rps-good { color: #7ee787; }
+.rps-warn { color: #f2cc60; }
+.rps-bad { color: #ff7b72; }
+.rps-muted { opacity: 0.72; }
+
+.rps-prefix-btn {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0 2px;
+    font-size: inherit;
+    text-decoration: underline dotted;
+}
+
+/* 输入框上方精简状态栏 */
+#rps-composer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #1c1e26) 66%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 45%, transparent);
+}
+
+#rps-composer-bar .rps-bar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+#rps-composer-bar .rps-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    white-space: nowrap;
+    word-break: keep-all;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #555) 65%, transparent);
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #2b2f3a) 20%, transparent);
+    color: var(--SmartThemeBodyColor, #e2e8f0);
+    cursor: pointer;
+}
+
+#rps-composer-bar .rps-mini-btn:hover {
+    border-color: var(--SmartThemeQuoteColor, #8ab4f8);
+}
+
+#rps-composer-bar .rps-mini-btn.rps-active {
+    border-color: #7ee787;
+    color: #7ee787;
+}
+
+#rps-composer-bar .rps-mini-btn.rps-watch-btn {
+    border-color: color-mix(in srgb, #f2cc60 55%, var(--SmartThemeBorderColor, #555));
+    color: color-mix(in srgb, #f2cc60 72%, var(--SmartThemeBodyColor, #e2e8f0));
+}
+
+#rps-composer-bar .rps-mini-btn.rps-warn-btn {
+    border-color: #f2cc60;
+    color: #f2cc60;
+}
+
+#rps-composer-bar .rps-mini-btn.rps-strong-btn {
+    border-color: #ff9f43;
+    background: rgba(255, 159, 67, 0.16);
+    color: #ffd180;
+    font-weight: 600;
+}
+
+/* 消息角标上的轻操作图标（⭐ 书签 / OOC 折叠） */
+.rps-mes-btn {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.rps-mes-btn:hover { opacity: 1; }
+.rps-mes-btn.rps-starred { opacity: 1; color: #f2cc60 !important; }
+.rps-mes-btn.rps-fold-on { opacity: 1; color: #8ab4f8 !important; }
+
+/* OOC 视觉折叠 & Agent 工具回执折叠（留在历史保 95% 缓存，视觉上保持整洁） */
+.mes.rps-folded .mes_text,
+.mes.rps-folded .mes_reasoning_details,
+.mes.rps-tool-result-msg .mes_text {
+    display: none;
+}
+
+.mes.rps-folded,
+.mes.rps-tool-result-msg {
+    opacity: 0.72;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-left: 2px dashed color-mix(in srgb, var(--SmartThemeQuoteColor, #8ab4f8) 65%, transparent);
+}
+
+.mes.rps-folded.rps-unfolded .mes_text,
+.mes.rps-folded.rps-unfolded .mes_reasoning_details,
+.mes.rps-tool-result-msg.rps-unfolded .mes_text {
+    display: block;
+}
+
+.mes.rps-folded.rps-unfolded,
+.mes.rps-tool-result-msg.rps-unfolded {
+    opacity: 0.96;
+}
+
+.rps-fold-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--SmartThemeQuoteColor, #9ab8f5);
+    cursor: pointer;
+    user-select: none;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #1c1e26) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 45%, transparent);
+    margin: 2px 0;
+}
+
+.rps-star-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #f2cc60;
+    margin-bottom: 3px;
+}
+
+/* Studio 主弹窗样式 */
+.rps-modal {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rps-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 55%, transparent);
+    padding-bottom: 8px;
+}
+
+.rps-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    white-space: nowrap;
+    word-break: keep-all;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #555) 60%, transparent);
+    background: transparent;
+    color: var(--SmartThemeBodyColor, #e2e8f0);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* 修复酒馆全局 .menu_button 默认 width: min-content 导致中文按钮被挤成一竖列的问题 */
+.rps-modal .menu_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: max-content;
+    white-space: nowrap !important;
+    word-break: keep-all;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    margin: 0;
+    line-height: 1.35;
+    filter: none;
+}
+
+.rps-modal .menu_button[disabled],
+.rps-modal .menu_button.disabled {
+    filter: brightness(75%) grayscale(1);
+    opacity: 0.55;
+}
+
+.rps-tab-btn.rps-tab-active {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #4f7cff) 25%, transparent);
+    border-color: var(--SmartThemeQuoteColor, #8ab4f8);
+    font-weight: 600;
+}
+
+.rps-section {
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 50%, transparent);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rps-section h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.rps-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.rps-hint {
+    font-size: 12px;
+    opacity: 0.78;
+}
+
+/* Git Diff 高亮显示 */
+.rps-diff-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    max-height: 360px;
+    overflow: auto;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 50%, transparent);
+    white-space: pre;
+}
+
+.rps-diff-add { color: #7ee787; background: rgba(46, 160, 67, 0.14); display: block; }
+.rps-diff-del { color: #ff7b72; background: rgba(248, 81, 73, 0.14); display: block; }
+.rps-diff-hunk { color: #79c0ff; display: block; }
+.rps-diff-meta { color: #d2a8ff; font-weight: 600; display: block; }
+.rps-diff-ctx { display: block; opacity: 0.86; }
+
+/* 逐轮缓存时间轴诊断表 */
+.rps-timeline-wrap {
+    max-height: 360px;
+    overflow: auto;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 50%, transparent);
+    border-radius: 6px;
+}
+
+.rps-timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.rps-timeline-table th,
+.rps-timeline-table td {
+    padding: 4px 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 30%, transparent);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.rps-timeline-table th {
+    position: sticky;
+    top: 0;
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #1c1e26) 95%, #111);
+    z-index: 1;
+}
+
+.rps-timeline-table tr.rps-row-miss {
+    background: rgba(248, 81, 73, 0.10);
+}
+
+.rps-timeline-table tr.rps-row-op {
+    background: rgba(88, 166, 255, 0.09);
+}
+
+/* 全局用量账单卡片与条形图 */
+.rps-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 8px;
+}
+
+.rps-kpi-card {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 45%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rps-kpi-label {
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.rps-kpi-value {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.rps-bar-track {
+    width: 110px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.rps-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #58a6ff, #7ee787);
+}
+
+/* 大幕压缩 (/compact) 编辑器与回查结果 */
+.rps-compact-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans CJK SC", monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    resize: vertical;
+    padding: 8px 10px;
+}
+
+.rps-recall-box {
+    max-height: 300px;
+    overflow: auto;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 50%, transparent);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 智能压缩划算度评估卡片 */
+.rps-advice-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, #444) 55%, transparent);
+    border-left-width: 3px;
+}
+
+.rps-advice-card.rps-advice-none,
+.rps-advice-card.rps-advice-not_worth {
+    border-left-color: #7ee787;
+}
+
+.rps-advice-card.rps-advice-watch {
+    border-left-color: #8ab4f8;
+}
+
+.rps-advice-card.rps-advice-recommended {
+    border-left-color: #f2cc60;
+    background: rgba(242, 204, 96, 0.06);
+}
+
+.rps-advice-card.rps-advice-strong {
+    border-left-color: #ff9f43;
+    background: rgba(255, 159, 67, 0.09);
+}
+
+.rps-advice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+}
